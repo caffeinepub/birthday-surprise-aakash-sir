@@ -1,0 +1,286 @@
+/* Birthday Surprise — App Styles */
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Poppins", sans-serif;
+  overflow-x: hidden;
+}
+
+/* ── Animated Gradient Background ── */
+.bg-animated {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  background: linear-gradient(
+    135deg,
+    #ffd1dc,
+    #ffb6c1,
+    #f4a261,
+    #e8a0bf,
+    #ffd1dc
+  );
+  background-size: 400% 400%;
+  animation: gradShift 10s ease infinite;
+}
+
+@keyframes gradShift {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+/* ── Floating Bubbles ── */
+.bubble {
+  position: fixed;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.22);
+  pointer-events: none;
+  animation: floatUp linear infinite;
+  z-index: 1;
+}
+
+@keyframes floatUp {
+  0% {
+    transform: translateY(110vh) scale(1);
+    opacity: 0.7;
+  }
+  100% {
+    transform: translateY(-20vh) scale(0.6);
+    opacity: 0;
+  }
+}
+
+/* ── Confetti ── */
+.confetti-piece {
+  position: fixed;
+  top: -12px;
+  width: 10px;
+  height: 16px;
+  border-radius: 3px;
+  pointer-events: none;
+  z-index: 999;
+  animation: confettiFall linear forwards;
+  transform-origin: center;
+}
+
+@keyframes confettiFall {
+  0% {
+    transform: translateY(0) rotate(0deg);
+    opacity: 1;
+  }
+  80% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(105vh) rotate(720deg);
+    opacity: 0;
+  }
+}
+
+/* ── Glass Card ── */
+.glass-card {
+  position: relative;
+  z-index: 10;
+  background: rgba(255, 255, 255, 0.35);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1.5px solid rgba(255, 255, 255, 0.55);
+  border-radius: 28px;
+  padding: 2.5rem 2rem;
+  width: min(90vw, 480px);
+  text-align: center;
+  box-shadow: 0 8px 48px rgba(176, 122, 115, 0.25), 0 2px 12px
+    rgba(255, 107, 138, 0.15);
+}
+
+/* ── Bounce Emoji ── */
+.bounce-emoji {
+  font-size: 3rem;
+  display: inline-block;
+  animation: bounce 1s ease infinite;
+  margin-bottom: 0.5rem;
+}
+
+@keyframes bounce {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-14px);
+  }
+}
+
+/* ── Headings ── */
+.question-heading {
+  font-size: clamp(1.15rem, 4vw, 1.45rem);
+  font-weight: 700;
+  color: #5c1a2e;
+  line-height: 1.4;
+  margin-bottom: 1.8rem;
+}
+
+/* ── Buttons ── */
+.btn-yes {
+  padding: 0.75rem 2.2rem;
+  font-size: 1.1rem;
+  font-weight: 700;
+  font-family: "Poppins", sans-serif;
+  border: none;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #ff6b8a, #e8956d);
+  color: #fff;
+  cursor: pointer;
+  box-shadow: 0 4px 20px rgba(255, 107, 138, 0.45);
+  transition: transform 0.15s, box-shadow 0.15s;
+  min-width: 120px;
+  min-height: 50px;
+}
+
+.btn-yes:hover {
+  transform: scale(1.06);
+  box-shadow: 0 6px 28px rgba(255, 107, 138, 0.6);
+}
+
+.btn-yes:active {
+  transform: scale(0.97);
+}
+
+.btn-no {
+  padding: 0.75rem 2.2rem;
+  font-size: 1.1rem;
+  font-weight: 600;
+  font-family: "Poppins", sans-serif;
+  border: 2px solid rgba(180, 80, 110, 0.55);
+  border-radius: 999px;
+  background: transparent;
+  color: #7a2440;
+  cursor: pointer;
+  transition: transform 0.08s;
+  min-width: 120px;
+  min-height: 50px;
+}
+
+.btn-no.floating {
+  position: fixed;
+  z-index: 1000;
+  transition: left 0.08s cubic-bezier(0.17, 0.67, 0.83, 0.67), top 0.08s
+    cubic-bezier(0.17, 0.67, 0.83, 0.67);
+}
+
+/* ── Button Row ── */
+.btn-row {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+/* ── Celebration Heading ── */
+.celeb-emojis {
+  font-size: 2.2rem;
+  animation: popIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) both;
+  margin-bottom: 0.4rem;
+}
+
+@keyframes popIn {
+  0% {
+    transform: scale(0);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.celeb-heading {
+  font-size: clamp(1.3rem, 5vw, 1.7rem);
+  font-weight: 800;
+  color: #5c1a2e;
+  letter-spacing: -0.01em;
+  margin-bottom: 1.4rem;
+  animation: popIn 0.6s 0.1s cubic-bezier(0.175, 0.885, 0.32, 1.275) both;
+}
+
+/* ── Meme Box ── */
+.meme-box {
+  background: rgba(255, 255, 255, 0.45);
+  backdrop-filter: blur(8px);
+  border: 1.5px solid rgba(255, 255, 255, 0.6);
+  border-radius: 18px;
+  padding: 1.2rem 1rem;
+  margin-bottom: 1.4rem;
+  animation: popIn 0.7s 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275) both;
+}
+
+.meme-label {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #b07a73;
+  margin-bottom: 0.6rem;
+}
+
+.meme-crown {
+  font-size: 4rem;
+  display: block;
+  margin: 0.2rem 0;
+  animation: bounce 1.2s ease infinite;
+}
+
+.meme-caption {
+  font-style: italic;
+  font-size: 0.82rem;
+  color: #7a2440;
+  margin-top: 0.5rem;
+  line-height: 1.4;
+}
+
+/* ── Ticker ── */
+.ticker-wrap {
+  border-top: 1px solid rgba(176, 122, 115, 0.3);
+  padding-top: 0.8rem;
+  overflow: hidden;
+  white-space: nowrap;
+  animation: popIn 0.8s 0.3s both;
+}
+
+.ticker-inner {
+  display: inline-block;
+  animation: tickerScroll 14s linear infinite;
+  font-size: 0.85rem;
+  color: #7a2440;
+  font-weight: 600;
+}
+
+@keyframes tickerScroll {
+  0% {
+    transform: translateX(60%);
+  }
+  100% {
+    transform: translateX(-100%);
+  }
+}
+
+/* ── Layout ── */
+.app-shell {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+}
